@@ -1,0 +1,62 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PlayerStats | Soccer Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <header>
+        <div class="brand">⚽ PLAYERSTATS</div>
+        <span>SOCCER ANALYTICS</span>
+    </header>
+
+    <h1>Scout the game.</h1>
+    <p>Discover real soccer players and explore their season statistics.</p>
+
+    <section class="panel">
+        <h2>Player Search</h2>
+        <p>Search by surname, select a player, and choose a season.</p>
+
+        <form id="liveForm" class="filters">
+            <input id="liveName"
+                   placeholder="Messi, Ronaldo, Neymar…"
+                   minlength="4"
+                   maxlength="100"
+                   required
+                   aria-label="Player surname">
+
+            <button>Search players</button>
+        </form>
+
+        <p id="liveStatus" role="status"></p>
+
+        <div class="filters">
+            <select id="livePlayer" aria-label="Player"></select>
+
+            <input id="liveSeason"
+                   type="number"
+                   min="1900"
+                   max="2100"
+                   value="2024"
+                   aria-label="Season starting year">
+
+            <button id="loadStats" type="button">
+                Load season stats
+            </button>
+        </div>
+
+        <div id="liveResults" class="scroll"></div>
+    </section>
+
+    <footer>
+        PlayerStats | Soccer data provided by API-Football.
+    </footer>
+</main>
+
+<script src="football.js"></script>
+</body>
+</html>

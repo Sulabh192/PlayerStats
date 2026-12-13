@@ -1,0 +1,45 @@
+*{box-sizing:border-box}body{margin:0;background:#101a18;color:#edf6ef;font:16px system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #34463e;padding-bottom:20px}header span,footer{font-size:12px;color:#a5b9ad}.brand{font-weight:800;letter-spacing:2px;color:#a8f06b}h1{font-size:clamp(36px,6vw,64px);margin:36px 0 0;letter-spacing:-2px}p{color:#a5b9ad}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}.stat,.panel{background:#192822;border:1px solid #34463e;border-radius:12px;padding:20px}.stat strong{display:block;font-size:32px;color:#a8f06b}.panel{margin:18px 0}h2{margin:0 0 18px}.filters{display:flex;flex-wrap:wrap;gap:10px}input,select{background:#101a18;color:#edf6ef;border:1px solid #52665a;border-radius:6px;padding:12px;font:inherit;max-width:100%}input{flex:1;min-width:180px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:13px 10px;border-bottom:1px solid #34463e}th{font-size:12px;color:#a5b9ad}td small{display:block;color:#a5b9ad}.metric{margin:18px 0}.metric label{display:block;text-align:center;color:#a5b9ad}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.track{background:#101a18;height:10px;border-radius:8px;overflow:hidden}.bar{height:100%;background:#a8f06b}.pair>div:last-child .bar{background:#67c8e8}footer{padding:20px 0}
+button{cursor:pointer;padding:10px 16px;border:0;border-radius:6px;background:#a3e635;color:#172013;font-weight:700}#livePlayer{max-width:100%}#liveResults{margin-top:16px}
+
+/* Player Profile */
+
+.player-profile {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px;
+    margin: 20px 0;
+    background: rgba(128, 128, 128, 0.08);
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 16px;
+}
+
+.player-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.player-profile h2 {
+    font-size: 26px;
+    margin: 0 0 12px;
+}
+
+.player-profile p {
+    margin: 5px 0;
+}
+
+.club-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.club-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
