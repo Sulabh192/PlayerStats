@@ -1,40 +1,170 @@
-# PlayerStats — Soccer Analytics
-A Java 17 / Spring Boot soccer analytics dashboard with Spring Data JPA, a REST API, and a responsive vanilla JavaScript frontend.
 
-## Run locally
-Install JDK 17 or newer. From this directory on Windows PowerShell:
+# ⚽ PlayerStats — Soccer Analytics Platform
+
+PlayerStats is a full-stack soccer analytics application that allows users to search for real soccer players, explore season statistics, and analyze individual performance through an interactive web interface.
+
+The application integrates API-Football with a Java Spring Boot backend to retrieve real-world soccer data.
+
+## Features
+
+- Real-time player profile lookup through API-Football
+- Player photographs and club logos
+- Player biographical information
+- Season-based performance statistics
+- Club and competition information
+- Goals, assists, appearances, and minutes played
+- Goals per 90 minutes calculation
+- Responsive user interface
+- Secure server-side API credential configuration
+- Error handling for unavailable data and API limitations
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java | Backend development |
+| Spring Boot | Application framework |
+| Spring Data JPA | Database management |
+| REST API | Client-server communication |
+| JavaScript | Dynamic frontend functionality |
+| HTML5 | Website structure |
+| CSS3 | Responsive interface design |
+| H2 | Local database |
+| PostgreSQL | Optional persistent database |
+| Maven | Build and dependency management |
+| API-Football | External soccer data provider |
+| Git & GitHub | Version control |
+
+## Application Architecture
+
+```text
+Frontend (HTML, CSS, JavaScript)
+              |
+              v
+    Spring Boot REST API
+              |
+              v
+        API-Football
+              |
+              v
+    Player & Season Statistics
+```
+
+The backend communicates with the external soccer data provider while keeping API credentials separate from the frontend.
+
+## Getting Started
+
+### Prerequisites
+
+- Java JDK 17 or newer (compatible with the configured Spring Boot version)
+- IntelliJ IDEA or another Java IDE
+- API-Football account and API key
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Sulabh192/PlayerStats.git
+cd PlayerStats
+```
+
+### 2. Configure the API Key
+
+Create an account at:
+
+https://dashboard.api-football.com/
+
+In IntelliJ IDEA:
+
+1. Navigate to Run > Edit Configurations.
+2. Select PlayerStatsApplication.
+3. Locate Environment Variables.
+4. Add the following variable:
+
+```text
+FOOTBALL_API_KEY=your_api_key
+```
+
+Never commit your actual API key to version control.
+
+### 3. Run the Application
+
+Windows:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-On macOS/Linux: `./mvnw spring-boot:run`. Open http://localhost:8080. The Maven wrapper needs internet access on first run. The default H2 database is in memory and is seeded with fictional demo players each restart.
+macOS/Linux:
 
-## PostgreSQL (optional)
-Create a database named `playerstats` and set these environment variables before starting (PowerShell example):
-
-```powershell
-$env:DB_URL='jdbc:postgresql://localhost:5432/playerstats'
-$env:DB_USER='postgres'
-$env:DB_PASSWORD='your-local-password'
-.\mvnw.cmd spring-boot:run
+```bash
+./mvnw spring-boot:run
 ```
 
-Never commit real credentials. Hibernate creates/updates the schema for local development.
+When running from a terminal, set FOOTBALL_API_KEY in that terminal's environment first.
 
-## API
-- `GET /api/players` — all players, ranked by goals by default
-- `GET /api/players?search=Brazil&position=Forward&sort=goalsPer90` — filter and rank
-- `GET /api/players/1` — individual player (404 if missing)
-- Sort options: goals, assists, goalsPer90, minutes.
+Open the application at:
 
-Goals per 90 = goals × 90 / minutes played (zero when minutes are zero). Assists per 90 uses the same calculation.
+http://localhost:8080
 
-## Tests
-Windows: `.\mvnw.cmd test`. Linux/macOS: `./mvnw test`.
+## REST API Endpoints
 
-## Limitations and next steps
-All included data is fictional, not live or historical match data. Add a licensed soccer data provider, pagination, season filters, integration tests, and deployment before presenting this as a production application. No authentication or write endpoints are exposed in this version.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/football/search?name=Messi | Search player profiles |
+| GET | /api/football/stats?id=154&season=2024 | Retrieve season statistics |
 
-## Real soccer data
-Register at https://dashboard.api-football.com/ and obtain an API key. In IntelliJ, open Run > Edit Configurations, select PlayerStatsApplication, and set environment variable `FOOTBALL_API_KEY` to your key. Restart the application. Never commit the key. Open http://localhost:8080, search by surname (minimum four characters), select the correct profile and load a season (2024 is the initial example; available seasons depend on your plan). The lookup shows first-page profile results and separate competition/team records, not career totals. Missing statistics are shown as dashes. The original comparison and rankings dashboard remains fictional and separate. Provider quotas and coverage apply. Live lookup is not persisted to the database. Before public deployment add authentication/rate limiting to protect your quota and review provider terms.
+## Performance Metrics
+
+PlayerStats calculates goals per 90 minutes using:
+
+Goals per 90 = (Total Goals × 90) / Minutes Played
+
+This metric helps evaluate scoring performance relative to playing time.
+
+## Testing
+
+Run the existing automated tests:
+
+Windows:
+
+```powershell
+.\mvnw.cmd test
+```
+
+macOS/Linux:
+
+```bash
+./mvnw test
+```
+
+## Future Improvements
+
+- Real-player head-to-head comparisons
+- Interactive performance charts
+- Advanced player filtering
+- League standings and team statistics
+- Search result pagination
+- Favorite players and watchlists
+- API response caching
+- Cloud deployment
+- Authentication and rate limiting
+
+## Data and Limitations
+
+Soccer data is provided by API-Football. Available players,
+seasons, and statistics depend on API coverage and subscription limits.
+
+Search results currently display the first page of matching profiles.
+Season statistics are displayed by club and competition.
+
+The backend also retains a separate fictional dataset for local
+database demonstrations and testing. This dataset is not displayed
+in the live player lookup interface.
+
+## Author
+
+**Sulabh Pant**
+
+Computer Science Student | George Mason University
+
+GitHub: https://github.com/Sulabh192
